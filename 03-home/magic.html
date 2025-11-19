@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phép thuật - Harry Potter</title>
+<style>
+    /* Body & nền */
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        background: linear-gradient(to bottom, #0d0d0d, #1a1a1a);
+        color: #e0e0e0;
+        line-height: 1.8;
+    }
+
+    /* Thanh công cụ */
+    .navbar {
+        background-color: rgba(30, 30, 60, 0.95);
+        color: #fff;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .navbar a {
+        color: #f0f0f0;
+        text-decoration: none;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 1.1em;
+        transition: color 0.2s;
+    }
+
+    .navbar a:hover {
+        color: #ff6f61;
+    }
+
+    .navbar span {
+        margin-left: 20px;
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #80adba;
+        text-shadow: 1px 1px 4px #000;
+    }
+
+    /* Tiêu đề chính */
+    .title {
+        text-align: center;
+        font-size: 2.8em;
+        margin: 30px 20px 20px 20px;
+        color: #ff6f61;
+        text-shadow: 2px 2px 8px #000;
+    }
+
+    /* Mỗi phép thuật */
+    .spell {
+        max-width: 900px;
+        margin: 25px auto;
+        padding: 20px 25px;
+        background: rgba(20, 20, 40, 0.9);
+        border-left: 6px solid #ff6f61;
+        border-radius: 5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        transition: all 0.3s;
+    }
+
+    .spell:hover {
+        border-left-color: #9b59b6;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+        transform: translateY(-5px);
+    }
+
+    .spell h2 {
+        margin-top: 0;
+        color: #9b59b6;
+        font-size: 2em;
+        text-shadow: 1px 1px 4px #000;
+    }
+
+    .spell h3 {
+        margin: 10px 0 5px 0;
+        color: #ff6f61;
+        font-size: 1.2em;
+        text-shadow: 1px 1px 3px #000;
+    }
+
+    .spell p {
+        margin: 5px 0;
+        color: #ccc;
+    }
+
+    /* Một số hiệu ứng chữ ma mị */
+    strong {
+        color: #75deb9;
+        text-shadow: 1px 1px 3px #000;
+    }
+
+</style>
+</head>
+<body>
+
+    <!-- Thanh công cụ -->
+    <div class="navbar">
+        <a href="home.html">&#8592; Home</a>
+        <span>Phép thuật</span>
+    </div>
+
+    <div class="title">Thế giới phép thuật Hogwarts</div>
+
+    <!-- Phép thuật 1 -->
+    <div class="spell">
+        <h2>Expelliarmus</h2>
+        <p><strong>Loại:</strong> Phòng thủ / Duelling</p>
+        <p><strong>Cách dùng:</strong> Đẩy vũ khí hoặc đồ vật khỏi tay đối phương.</p>
+        <p><strong>Mô tả:</strong> Một phép cơ bản nhưng vô cùng quan trọng. Harry dùng khi đối đầu để vô hiệu hóa đũa của kẻ thù mà không gây hại trực tiếp.</p>
+    </div>
+
+    <!-- Phép thuật 2 -->
+    <div class="spell">
+        <h2>Stupefy</h2>
+        <p><strong>Loại:</strong> Tấn công</p>
+        <p><strong>Cách dùng:</strong> Làm đối phương bất tỉnh tạm thời.</p>
+        <p><strong>Mô tả:</strong> Phép này vô hiệu hóa đối phương tạm thời. Thường dùng trong chiến đấu, tạo cơ hội tấn công hoặc chạy thoát.</p>
+    </div>
+
+    <!-- Phép thuật 3 -->
+    <div class="spell">
+        <h2>Accio</h2>
+        <p><strong>Loại:</strong> Triệu hồi</p>
+        <p><strong>Cách dùng:</strong> Triệu hồi vật thể từ xa về phía người dùng.</p>
+        <p><strong>Mô tả:</strong> Phép rất tiện lợi khi cần lấy đồ vật từ xa. Harry từng dùng Accio để triệu hồi Nimbus 2000 trong giải Tam Pháp Thuật.</p>
+    </div>
+
+    <!-- Phép thuật 4 -->
+    <div class="spell">
+        <h2>Wingardium Leviosa</h2>
+        <p><strong>Loại:</strong> Di chuyển / Bay vật thể</p>
+        <p><strong>Cách dùng:</strong> Nhấc vật thể bay lơ lửng và di chuyển trong không trung.</p>
+        <p><strong>Mô tả:</strong> Phép cơ bản trong lớp học Phòng chống Nghệ thuật Hắc Ám. Hermione dùng để cứu bạn bè trong nhiều tình huống nguy hiểm.</p>
+    </div>
+
+    <!-- Phép thuật 5 -->
+    <div class="spell">
+        <h2>Protego</h2>
+        <p><strong>Loại:</strong> Bảo vệ</p>
+        <p><strong>Cách dùng:</strong> Tạo lá chắn ma thuật chống lại phép thuật đối phương.</p>
+        <p><strong>Mô tả:</strong> Dùng trong trận đấu để chắn phép tấn công. Có thể nâng cấp thành Protego Maxima để bảo vệ nhiều người cùng lúc.</p>
+    </div>
+
+    <!-- Phép thuật 6 -->
+    <div class="spell">
+        <h2>Lumos</h2>
+        <p><strong>Loại:</strong> Chiếu sáng</p>
+        <p><strong>Cách dùng:</strong> Thắp sáng đầu đũa để soi đường trong bóng tối.</p>
+        <p><strong>Mô tả:</strong> Thường dùng khi di chuyển trong bóng tối. Kết hợp với Nox để tắt ánh sáng.</p>
+    </div>
+
+    <!-- Phép thuật 7 -->
+    <div class="spell">
+        <h2>Expecto Patronum</h2>
+        <p><strong>Loại:</strong> Bảo vệ / Phòng thủ</p>
+        <p><strong>Cách dùng:</strong> Triệu hồi Patronus để xua đuổi Dementor.</p>
+        <p><strong>Mô tả:</strong> Phép khó nhưng mạnh. Patronus phản ánh ký ức hạnh phúc, giúp bảo vệ người thi triển khỏi các sinh vật bóng tối.</p>
+    </div>
+
+    <!-- Phép thuật 8 -->
+    <div class="spell">
+        <h2>Crucio</h2>
+        <p><strong>Loại:</strong> nguyền cấm </p>
+        <p><strong>Cách dùng:</strong> Gây đau đớn dữ dội cho nạn nhân.</p>
+        <p><strong>Mô tả:</strong> Một trong ba Nguyền Cấm Không Tha. Cực kỳ nguy hiểm và bị cấm trừ khi có lý do đặc biệt.</p>
+    </div>
+
+</body>
+</html>

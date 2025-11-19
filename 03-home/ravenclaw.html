@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang Card Link + Blur</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000;
+    }
+
+    /* Làm mờ toàn bộ trang phía sau */
+    .blur-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(8px);
+        background: rgba(0,0,0,0.5);
+        z-index: 5;
+    }
+
+    /* Thanh công cụ */
+    .navbar {
+        width: 100%;
+        height: 60px;
+        background-color: #223244;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar a .arrow {
+        margin-right: 8px;
+        font-weight: bold;
+        font-size: 22px;
+    }
+
+    /* Cards */
+    .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 80px;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card {
+        flex: 0 0 18%;
+        background-color: #fff;
+        border: 2px solid #061e37;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        height: 550px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,123,255,0.5);
+    }
+
+    .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* KHUNG Ở GIỮA */
+    .center-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        height: 70%;
+        background-image: url('img/ravenclaw.houses.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        z-index: 20;
+        padding: 20px;
+    }
+
+    /* Nút mũi tên */
+    .back-arrow {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 8px 12px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    .back-arrow:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateX(-3px);
+    }
+
+    /* CHỮ NẰM TRÊN ẢNH */
+   .center-text {
+    position: absolute;
+    top: 50%;                        /* đặt giữa */
+    left: 50%;
+    transform: translate(-50%, -50%); /* căn giữa chuẩn */
+    width: 85%;
+    height: 70%;                     /* giữ phần scroll */
+    padding: 20px;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    font-size: 17px;
+    line-height: 1.45;
+    border-radius: 12px;
+    text-align: left;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* thanh cuộn đẹp */
+.center-text::-webkit-scrollbar {
+    width: 8px;
+}
+.center-text::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 6px;
+}
+.center-text::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.7);
+}
+
+
+    @media screen and (max-width: 1200px) {
+        .card { flex: 0 0 40%; }
+        .center-box { width: 80%; height: 70%; }
+    }
+
+    @media screen and (max-width: 600px) {
+        .card { flex: 0 0 90%; }
+        .center-box { width: 90%; height: 70%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="blur-overlay"></div>
+
+<div class="navbar">
+    <a href="home.html">
+        <span class="arrow">&#8592;</span> Home
+    </a>
+</div>
+
+<div class="card-container">
+    <a href="#" class="card"><img src="img/1.jpg"></a>
+    <a href="#" class="card"><img src="img/2.jpg"></a>
+    <a href="#" class="card"><img src="img/3.jpg"></a>
+    <a href="#" class="card"><img src="img/4.jpg"></a>
+</div>
+
+<div class="center-box">
+
+    <!-- Mũi tên → houses -->
+    <a href="houses.html" class="back-arrow">&#8592;</a>
+
+    <!-- CHỮ TRÊN ẢNH -->
+    <div class="center-text">
+    <strong>Ravenclaw</strong> – Ngôi nhà của trí tuệ, sáng tạo và sự học hỏi không ngừng.
+    <br>Những phù thủy tại đây luôn khao khát tri thức và tinh thần khám phá.
+    <br><br>
+    Được sáng lập bởi <strong>Rowena Ravenclaw</strong>, nhà Ravenclaw đề cao trí thông minh, sự sáng tạo và khả năng tư duy logic. Học sinh Ravenclaw thường có óc phân tích nhạy bén, sáng tạo trong giải quyết vấn đề và luôn tìm kiếm câu trả lời cho những bí ẩn chưa được khám phá.
+    <br><br>
+    Biểu tượng của nhà là <strong>con đại bàng xanh</strong>, tượng trưng cho trí tuệ và tầm nhìn xa rộng. Màu xanh – bạc của Ravenclaw gợi cảm giác thanh lịch, uyên bác và bí ẩn. Phòng sinh hoạt chung nằm trên một tháp cao, với tầm nhìn bao quát toàn trường, nơi các học sinh Ravenclaw học hỏi, đọc sách và cùng nhau trao đổi ý tưởng.
+    <br><br>
+    Ngôi nhà này sản sinh ra nhiều phù thủy xuất sắc: <strong>Luna Lovegood</strong>, người có trí tưởng tượng phong phú và suy nghĩ độc đáo; <strong>Cho Chang</strong>, thông minh và khéo léo; cùng nhiều học sinh khác luôn nỗ lực phát triển tri thức và kỹ năng cá nhân.
+    <br><br>
+    Tinh thần Ravenclaw là sự kết hợp giữa trí tuệ, sáng tạo và ham học hỏi. Học sinh Ravenclaw không chỉ giỏi lý thuyết mà còn biết ứng dụng kiến thức để giải quyết vấn đề thực tế. 
+    <br><br>
+    Nếu Gryffindor đại diện cho dũng cảm, Slytherin cho tham vọng, Hufflepuff cho sự chăm chỉ, thì Ravenclaw chính là biểu tượng của tri thức, óc sáng tạo và khát vọng khám phá – nơi nuôi dưỡng những phù thủy thông minh, khéo léo và luôn tìm kiếm sự hiểu biết.
+</div>
+
+
+
+
+
+</div>
+
+</body>
+</html>

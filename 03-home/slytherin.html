@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang Card Link + Blur</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000;
+    }
+
+    /* Làm mờ toàn bộ trang phía sau */
+    .blur-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(8px);
+        background: rgba(0,0,0,0.5);
+        z-index: 5;
+    }
+
+    /* Thanh công cụ */
+    .navbar {
+        width: 100%;
+        height: 60px;
+        background-color: #223244;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar a .arrow {
+        margin-right: 8px;
+        font-weight: bold;
+        font-size: 22px;
+    }
+
+    /* Cards */
+    .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 80px;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card {
+        flex: 0 0 18%;
+        background-color: #fff;
+        border: 2px solid #061e37;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        height: 550px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,123,255,0.5);
+    }
+
+    .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* KHUNG Ở GIỮA */
+    .center-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        height: 70%;
+        background-image: url('img/slytherin.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        z-index: 20;
+        padding: 20px;
+    }
+
+    /* Nút mũi tên */
+    .back-arrow {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 8px 12px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    .back-arrow:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateX(-3px);
+    }
+
+    /* CHỮ NẰM TRÊN ẢNH */
+   .center-text {
+    position: absolute;
+    top: 50%;                        /* đặt giữa */
+    left: 50%;
+    transform: translate(-50%, -50%); /* căn giữa chuẩn */
+    width: 85%;
+    height: 70%;                     /* giữ phần scroll */
+    padding: 20px;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    font-size: 17px;
+    line-height: 1.45;
+    border-radius: 12px;
+    text-align: left;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* thanh cuộn đẹp */
+.center-text::-webkit-scrollbar {
+    width: 8px;
+}
+.center-text::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 6px;
+}
+.center-text::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.7);
+}
+
+
+    @media screen and (max-width: 1200px) {
+        .card { flex: 0 0 40%; }
+        .center-box { width: 80%; height: 70%; }
+    }
+
+    @media screen and (max-width: 600px) {
+        .card { flex: 0 0 90%; }
+        .center-box { width: 90%; height: 70%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="blur-overlay"></div>
+
+<div class="navbar">
+    <a href="home.html">
+        <span class="arrow">&#8592;</span> Home
+    </a>
+</div>
+
+<div class="card-container">
+    <a href="#" class="card"><img src="img/1.jpg"></a>
+    <a href="#" class="card"><img src="img/2.jpg"></a>
+    <a href="#" class="card"><img src="img/3.jpg"></a>
+    <a href="#" class="card"><img src="img/4.jpg"></a>
+</div>
+
+<div class="center-box">
+
+    <!-- Mũi tên → houses -->
+    <a href="houses.html" class="back-arrow">&#8592;</a>
+
+    <!-- CHỮ TRÊN ẢNH -->
+    <div class="center-text">
+    <strong>Slytherin</strong> – Ngôi nhà của sự tham vọng, khôn ngoan và sự quyết đoán.
+    <br>Những phù thủy tại đây luôn tìm cách đạt được mục tiêu, bất chấp thử thách và khó khăn.
+    <br><br>
+    Được sáng lập bởi <strong>Salazar Slytherin</strong>, Slytherin nổi tiếng với việc tuyển chọn những học sinh thông minh, nhạy bén, quyết đoán và đôi khi… mưu mẹo. Họ biết cách đạt được quyền lực và ảnh hưởng, luôn tìm ra con đường hiệu quả để thành công. 
+    <br><br>
+    Biểu tượng của nhà là <strong>rắn xanh lục</strong>, tượng trưng cho trí tuệ, sự mưu lược và khả năng thích nghi linh hoạt. Màu xanh lá – bạc của Slytherin như ánh sáng bí ẩn, thể hiện sức mạnh tiềm ẩn và sự quyến rũ khó nắm bắt. Phòng sinh hoạt chung nằm dưới hồ nước, tăm tối, u tịch nhưng ấm áp, là nơi các học sinh Slytherin học hỏi, lập kế hoạch và rèn luyện trí thông minh, sự quyết đoán.
+    <br><br>
+    Nơi đây sản sinh ra nhiều phù thủy vĩ đại và cũng không ít nhân vật gây tranh cãi: <strong>Severus Snape</strong>, bậc thầy potion huyền thoại; <strong>Draco Malfoy</strong>, người luôn nỗ lực để đạt được vị thế; và cả <strong>Tom Riddle / Lord Voldemort</strong>, một trong những phù thủy quyền năng và tàn nhẫn nhất. 
+    <br><br>
+    Tinh thần Slytherin không chỉ là tham vọng cá nhân, mà còn là khả năng lãnh đạo, kiên định và sẵn sàng đối mặt mọi thử thách. Học sinh Slytherin biết cách biến khó khăn thành cơ hội và luôn hướng tới thành công với sự chuẩn bị kỹ lưỡng. 
+    <br><br>
+    Nếu Gryffindor đại diện cho lòng dũng cảm, Ravenclaw cho trí tuệ và Hufflepuff cho sự chăm chỉ, thì Slytherin là biểu tượng của quyền lực, mưu lược và chiến lược tinh vi – nơi tạo nên những phù thủy đầy quyết đoán, khôn ngoan và đầy tham vọng.
+</div>
+
+
+
+
+</div>
+
+</body>
+</html>

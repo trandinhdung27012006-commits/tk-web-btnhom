@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi tiết nhân vật</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif; /* font giống chữ in trên giấy */
+        background-image: url('img/back.Nhanvat.jpg'); /* nền web (mờ phía sau) */
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        color: #333;
+    }
+
+    /* Overlay mờ của trang cũ */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255,255,255,0.6); /* mờ nền */
+        z-index: 1;
+    }
+
+    /* Header */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(210,180,140,0.8);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        z-index: 2;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    header a.back-button {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        margin-right: 20px;
+        font-size: 18px;
+        background-color: rgba(0,0,0,0.4);
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+
+    header a.back-button:hover {
+        background-color: rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+        font-size: 24px;
+        margin: 0;
+        text-shadow: 1px 1px 2px black;
+    }
+
+    main {
+        padding: 100px 20px 20px 20px; /* đẩy xuống dưới header */
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    /* Khung trang giấy */
+    .paper-card {
+        position: relative;
+        background-image: url('img/back.ChitietNV-removebg-preview.png');
+        background-size: 180%;
+        background-position: center;
+        width: 90%;
+        max-width: 700px;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        z-index: 2;
+        color: #000;
+    }
+
+    /* Đảm bảo chữ nằm trên ảnh */
+    .paper-card * {
+        position: relative;
+        z-index: 2;
+    }
+
+    .character-image {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .paper-card h2 {
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .paper-card p {
+        line-height: 1.6;
+        text-align: justify;
+    }
+
+    .paper-card a.back-to-characters {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #1e90ff;
+        font-weight: bold;
+    }
+
+    .paper-card a.back-to-characters:hover {
+        text-decoration: underline;
+    }
+
+    @media(max-width: 768px) {
+        .paper-card {
+            padding: 20px 15px;
+        }
+    }
+</style>
+</head>
+<body>
+    <!-- Overlay mờ -->
+    <div class="overlay"></div>
+
+    <!-- Header -->
+    <header>
+        <a href="characters.html" class="back-button">&#8592; Quay lại</a>
+        <h1>Chi tiết nhân vật</h1>
+    </header>
+
+    <!-- Nội dung trên trang giấy -->
+    <main>
+        <div class="paper-card">
+            <h2>Luna Lovegood</h2>
+           <p><strong>Tên:</strong> Luna Lovegood</p>
+
+<p><strong>Diễn viên thủ vai (Actor):</strong> Evanna Patricia Lynch – nữ diễn viên người Ireland, thủ vai Luna từ phần 5 đến phần 8 trong loạt phim “Harry Potter”. Evanna Lynch đã khắc họa Luna với nét ngây thơ, lạc quan và hơi lập dị, nhưng đồng thời rất sâu sắc và trung thành với bạn bè.</p>
+
+<p><strong>Nhà (House):</strong> Ravenclaw – Luna thuộc nhà Ravenclaw, nơi đề cao trí tuệ, sự sáng tạo và tính độc lập. Cô nổi bật nhờ tư duy khác biệt, khả năng nhìn nhận vấn đề theo cách độc đáo và sự tò mò không ngừng về thế giới xung quanh.</p>
+
+<p><strong>Ngày sinh (Date of birth):</strong> 13 tháng 2, 1981. Luna sinh ra trong gia đình phù thủy Lovegood, cha là Xenophilius Lovegood – chủ biên tạp chí “The Quibbler”. Cô lớn lên trong môi trường độc đáo, được khuyến khích theo đuổi sự tò mò và suy nghĩ tự do.</p>
+
+<p><strong>Vai trò (Role):</strong>  
+Luna Lovegood là bạn đồng hành trung thành của Harry và nhóm bạn trong những năm cuối tại Hogwarts. Cô tham gia Đội quân Dumbledore, hỗ trợ chiến đấu chống lại Voldemort và phe Hắc Ám. Luna nổi bật nhờ tính cách dịu dàng, độc lập, dám suy nghĩ khác biệt và luôn tin vào những điều mà người khác thường bỏ qua. Vai trò của cô là minh chứng cho sức mạnh của sự khác biệt, lòng trung thành và trí tưởng tượng phong phú trong thế giới phép thuật.</p>
+
+        </div>
+    </main>
+</body>
+</html>

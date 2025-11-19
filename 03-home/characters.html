@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhân vật Harry Potter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Hình nền toàn trang */
+            background-image: url('img/back.Nhanvat.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-image: url('link_anh_header.jpg'); /* ảnh nền header */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    background-color: rgba(210, 180, 140, 0.7);
+        }
+
+        /* Nút back */
+        header a.back-button {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 18px;
+            background-color: rgba(0,0,0,0.4);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        header a.back-button:hover {
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin: 0;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        /* Grid nhân vật */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .character-card {
+            background-color: rgba(205, 203, 143, 0.9); /* hơi trong suốt để hiện nền */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .character-card img {
+    width: 90%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 4px solid #f2e6c9;
+    display: block;
+    margin: 10px auto;
+    aspect-ratio: 1 / 1;
+}
+
+
+        .character-info {
+            padding: 10px;
+        }
+
+        .character-info h3 {
+            margin: 10px 0 5px;
+        }
+
+        .character-info p {
+            margin: 0 0 10px;
+        }
+
+        .character-info a {
+            color: #1e90ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .character-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .character-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="home.html" class="back-button">&#8592; Trang chủ</a>
+    <h1>Nhân vật Harry Potter</h1>
+</header>
+
+<main>
+    <h2>Nhân vật chính</h2>
+    <div class="character-grid">
+        <div class="character-card">
+            <img src="img/harry.jpg" alt="Harry Potter">
+            <div class="character-info">
+                <h3>Harry Potter</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="harry.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/hermonie.jpg" alt="Hermione Granger">
+            <div class="character-info">
+                <h3>Hermione Granger</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="her.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/ron.jpg" alt="Ron Weasley">
+            <div class="character-info">
+                <h3>Ron Weasley</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="ron.html">Xem chi tiết</a>
+            </div>
+        </div>
+    </div>
+
+    <h2>Nhân vật phụ</h2>
+    <div class="character-grid">
+        <div class="character-card">
+            <img src="img/Albus_Dumblebore.jpg" alt="Albus Dumbledore">
+            <div class="character-info">
+                <h3>Albus Dumbledore</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="albus.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Severus Snape.jpg" alt="Severus Snape">
+            <div class="character-info">
+                <h3>Severus Snape</h3>
+                <p>Nhà Slytherin</p>
+                <a href="severus.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Remus Lupin.webp" alt="Remus Lupin">
+            <div class="character-info">
+                <h3>Remus Lupin</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="remus.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Sirius Black.webp" alt="Sirius Black">
+            <div class="character-info">
+                <h3>Sirius Black</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="sirius.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Neville Longbottom.jpg" alt="Neville Longbottom">
+            <div class="character-info">
+                <h3>Neville Longbottom</h3>
+                <p>Nhà Gryffindor</p>
+                <a href="neville.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Luna Lovegood.webp" alt="Luna Lovegood">
+            <div class="character-info">
+                <h3>Luna Lovegood</h3>
+                <p>Nhà Ravenclaw</p>
+                <a href="luna.html">Xem chi tiết</a>
+            </div>
+        </div>
+        <div class="character-card">
+            <img src="img/Draco Malfoy.jpg" alt="Draco Malfoy">
+            <div class="character-info">
+                <h3>Draco Malfoy</h3>
+                <p>Nhà Slytherin</p>
+                <a href="draco.html">Xem chi tiết</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

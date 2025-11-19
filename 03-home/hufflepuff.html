@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trang Card Link + Blur</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000;
+    }
+
+    /* Làm mờ toàn bộ trang phía sau */
+    .blur-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(8px);
+        background: rgba(0,0,0,0.5);
+        z-index: 5;
+    }
+
+    /* Thanh công cụ */
+    .navbar {
+        width: 100%;
+        height: 60px;
+        background-color: #223244;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar a .arrow {
+        margin-right: 8px;
+        font-weight: bold;
+        font-size: 22px;
+    }
+
+    /* Cards */
+    .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 80px;
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card {
+        flex: 0 0 18%;
+        background-color: #fff;
+        border: 2px solid #061e37;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        height: 550px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,123,255,0.5);
+    }
+
+    .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* KHUNG Ở GIỮA */
+    .center-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        height: 70%;
+        background-image: url('img/hufftepuff.houses.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        z-index: 20;
+        padding: 20px;
+    }
+
+    /* Nút mũi tên */
+    .back-arrow {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 8px 12px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+    .back-arrow:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateX(-3px);
+    }
+
+    /* CHỮ NẰM TRÊN ẢNH */
+   .center-text {
+    position: absolute;
+    top: 50%;                        /* đặt giữa */
+    left: 50%;
+    transform: translate(-50%, -50%); /* căn giữa chuẩn */
+    width: 85%;
+    height: 70%;                     /* giữ phần scroll */
+    padding: 20px;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    font-size: 17px;
+    line-height: 1.45;
+    border-radius: 12px;
+    text-align: left;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* thanh cuộn đẹp */
+.center-text::-webkit-scrollbar {
+    width: 8px;
+}
+.center-text::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.4);
+    border-radius: 6px;
+}
+.center-text::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.7);
+}
+
+
+    @media screen and (max-width: 1200px) {
+        .card { flex: 0 0 40%; }
+        .center-box { width: 80%; height: 70%; }
+    }
+
+    @media screen and (max-width: 600px) {
+        .card { flex: 0 0 90%; }
+        .center-box { width: 90%; height: 70%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="blur-overlay"></div>
+
+<div class="navbar">
+    <a href="home.html">
+        <span class="arrow">&#8592;</span> Home
+    </a>
+</div>
+
+<div class="card-container">
+    <a href="#" class="card"><img src="img/1.jpg"></a>
+    <a href="#" class="card"><img src="img/2.jpg"></a>
+    <a href="#" class="card"><img src="img/3.jpg"></a>
+    <a href="#" class="card"><img src="img/4.jpg"></a>
+</div>
+
+<div class="center-box">
+
+    <!-- Mũi tên → houses -->
+    <a href="houses.html" class="back-arrow">&#8592;</a>
+
+    <!-- CHỮ TRÊN ẢNH -->
+    <div class="center-text">
+    <strong>Hufflepuff</strong> – Ngôi nhà của sự chăm chỉ, trung thành và công bằng.
+    <br>Những phù thủy tại đây luôn nỗ lực không ngừng, đối xử công bằng với mọi người và trung thành với bạn bè.
+    <br><br>
+    Được sáng lập bởi <strong>Helga Hufflepuff</strong>, nhà Hufflepuff nổi tiếng với sự hòa nhã, kiên trì và lòng bao dung. Các học sinh Hufflepuff có tinh thần làm việc chăm chỉ, không chạy theo danh vọng hay quyền lực, nhưng luôn đạt được thành công nhờ nỗ lực và kiên định.
+    <br><br>
+    Biểu tượng của nhà là <strong>con lửng vàng</strong>, tượng trưng cho lòng trung thành, sự kiên nhẫn và tinh thần đoàn kết. Màu vàng – đen ấm áp của Hufflepuff mang đến cảm giác thân thiện và đáng tin cậy. Phòng sinh hoạt chung của Hufflepuff rộng rãi, ấm cúng, được bao bọc bởi ánh sáng dịu nhẹ, là nơi các học sinh nghỉ ngơi, trò chuyện và cùng nhau rèn luyện kỹ năng.
+    <br><br>
+    Nơi đây sản sinh ra nhiều phù thủy đáng kính: <strong>Cedric Diggory</strong>, tấm gương về lòng chính trực và tinh thần đồng đội; <strong>Nymphadora Tonks</strong>, phù thủy linh hoạt, dũng cảm và vui vẻ; cùng nhiều học sinh khác luôn mang tinh thần Hufflepuff vào mọi việc họ làm.
+    <br><br>
+    Tinh thần Hufflepuff là sự kết hợp của lòng trung thành, chăm chỉ và sự công bằng. Học sinh Hufflepuff biết trân trọng tình bạn, tôn trọng mọi người và luôn kiên nhẫn đối mặt với thử thách. 
+    <br><br>
+    Nếu Gryffindor đại diện cho dũng cảm, Slytherin cho tham vọng, Ravenclaw cho trí tuệ, thì Hufflepuff chính là biểu tượng của sự bền bỉ, chân thành và tình bạn gắn kết – nơi tạo nên những phù thủy chăm chỉ, khiêm nhường và đáng tin cậy.
+</div>
+
+
+
+
+</div>
+
+</body>
+</html>

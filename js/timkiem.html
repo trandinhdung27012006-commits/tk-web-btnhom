@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial;
+        background: #f0f0f0;
+    }
+
+    .header {
+        background: #304159;
+        color: white;
+        padding: 18px;
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .search-box {
+        width: 400px;
+        margin: 30px auto;
+        text-align: center;
+    }
+
+    .search-box input {
+        width: 90%;
+        padding: 12px;
+        font-size: 18px;
+        border-radius: 6px;
+        border: 1px solid #999;
+    }
+
+    /* Khung kết quả */
+    #resultBox {
+        width: 400px;
+        margin: 10px auto;
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        display: none; /* mặc định ẩn */
+    }
+
+    .result-item {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+    }
+
+    .result-item:last-child {
+        border-bottom: none;
+    }
+
+    .result-item:hover {
+        background: #f5f5f5;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="header">Trang Chủ</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Tìm kiếm...">
+</div>
+
+<div id="resultBox"></div>
+
+<script>
+    // Dữ liệu mẫu – bạn có thể thay bằng dữ liệu thật
+    const data = [
+        "Hogwarts History",
+        "Spell List",
+        "Dark Arts",
+        "Magic Creatures",
+        "Professor Dumbledore",
+        "Harry Potter",
+        "Quidditch Rules",
+        "Potion Recipes"
+    ];
+
+    const input = document.getElementById("searchInput");
+    const resultBox = document.getElementById("resultBox");
+
+    input.addEventListener("input", function () {
+        const keyword = this.value.toLowerCase();
+        resultBox.innerHTML = ""; // clear kết quả cũ
+
+        if (keyword === "") {
+            resultBox.style.display = "none";
+            return;
+        }
+
+        const results = data.filter(item => item.toLowerCase().includes(keyword));
+
+        resultBox.style.display = "block";
+
+        if (results.length === 0) {
+            resultBox.innerHTML = "<div class='result-item'>Không tìm thấy</div>";
+            return;
+        }
+
+        results.forEach(item => {
+            const div = document.createElement("div");
+            div.textContent = item;
+            div.classList.add("result-item");
+
+            div.addEventListener("click", () => {
+                input.value = item;
+                resultBox.style.display = "none";
+            });
+
+            resultBox.appendChild(div);
+        });
+    });
+</script>
+
+</body>
+</html>

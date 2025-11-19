@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harry Potter Encyclopedia</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('img/back.Trangchu.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        /* Thanh công cụ */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .navbar .menu a {
+             color: #fff;
+             text-decoration: none;
+             margin-left: 40px; /* tách nhau rộng hơn */
+             padding: 10px 20px; /* tăng vùng nhấn */
+             font-weight: bold;
+             border-radius: 8px; /* bo nhẹ khi hover */
+             transition: 0.3s;
+        }
+
+        .navbar .menu a:hover {
+           color: #f0c330;
+           background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Phần chính */
+        .main-content {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .main-content img {
+            width: 800px;
+            height: auto;
+        }
+
+        .main-content h1 {
+            margin-top: 20px;
+            font-size: 28px;
+        }
+
+        /* Thanh tìm kiếm */
+        .search-bar {
+            margin-top: 30px;
+        }
+
+        .search-bar input[type="text"] {
+            padding: 15px 20px;
+            width: 500px; /* dài hơn */
+            border-radius: 25px; /* bo tròn */
+            border: none;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            padding: 15px 25px;
+            border-radius: 25px; /* bo tròn */
+            border: none;
+            background-color: #1E90FF; /* màu xanh */
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .search-bar button:hover {
+            background-color: #187bcd;
+        }
+
+        /* 3 ô dưới */
+        .cards {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: rgba(0,0,0,0.6);
+            padding: 20px;
+            width: 150px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .card img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .card p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Thanh công cụ -->
+    <div class="navbar">
+        <div class="logo">Harry Potter Encyclopedia</div>
+        <div class="menu">
+            <a href="home.html">Home</a>
+            <a href="books.html">Books</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- Phần chính -->
+    <div class="main-content">
+        <img src="img/z7235151399459_2af92f61b273ac406cd016364fcef516-removebg-preview.png" alt="Logo chữ" >
+        <h1>Welcome to the Wizarding World<br>-where magic begins-</h1>
+
+        <!-- Thanh tìm kiếm -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button>Search</button>
+        </div>
+
+        <!-- 3 ô dưới -->
+        <div class="cards">
+            <div class="card" onclick="window.location.href='characters.html'">
+                <img src="img/mũ-removebg-preview.png" alt="Characters">
+                <p>Characters</p>
+            </div>
+            <div class="card" onclick="window.location.href='magic.html'">
+                <img src="img/Logo.magic-removebg-preview.png">
+                <p>Magic</p>
+            </div>
+            <div class="card" onclick="window.location.href='houses.html'">
+                <img src="img/Logo.house-removebg-preview.png" alt="Houses">
+                <p>Houses</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
